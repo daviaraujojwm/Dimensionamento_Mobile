@@ -139,6 +139,34 @@ h1, h2, h3 {
 }
 
 /* ============================
+   CABEÇALHO MOBILE
+============================ */
+
+.titulo-mobile {
+    color: white;
+    font-size: 28px;
+    font-weight: 800;
+    text-align: center;
+    line-height: 1.2;
+    margin-top: 8px;
+    margin-bottom: 5px;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+}
+
+.subtitulo-mobile {
+    color: white;
+    font-size: 13px;
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+@media (max-width: 640px) {
+    .titulo-mobile {
+        font-size: 23px;
+    }
+}
+
+/* ============================
    RESPONSIVIDADE
 ============================ */
 @media (max-width: 768px) {
@@ -358,18 +386,28 @@ def capacidade_veiculo(veic, empilhavel=True):
     return base * fator * eficiencia
 
 
+
 # ============================
-# TÍTULO
+# CABEÇALHO RESPONSIVO
 # ============================
-col1, col2 = st.columns([6, 1])
-with col1:
-    st.subheader("mobile")
-    st.title("Dimensionamento de Veículos - JWM")
-with col2:
-    try:
-        st.image("JWM.png", width=80)
-    except Exception:
-        st.warning("Logo JWM não encontrada.")
+
+try:
+    st.image("JWM.png", width=115)
+except Exception:
+    st.warning("Logo JWM não encontrada.")
+
+st.markdown(
+    """
+    <div class="titulo-mobile">
+        Dimensionamento de Veículos
+    </div>
+    <div class="subtitulo-mobile">
+        JWM Soluções Logísticas
+    </div>
+    """,
+    unsafe_allow_html=True
+)
+
 
 # ============================
 # INPUTS CARGA
