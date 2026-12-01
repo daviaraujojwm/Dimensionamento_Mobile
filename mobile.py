@@ -27,7 +27,7 @@ st.markdown("""
    FUNDO
 ============================ */
 .stApp {
-    background-image: url("https://raw.githubusercontent.com/daviaraujojwm/Dimensionamento-de-Ve-culos---JWM/main/TELA%20de%20fundo.png");
+    background-image: url("https://raw.githubusercontent.com/daviaraujojwm/dimensionamento_mobile/main/TELA%20de%20fundo.png");
     background-size: cover;
     background-position: center;
     background-attachment: scroll;
