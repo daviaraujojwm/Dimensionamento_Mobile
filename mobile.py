@@ -283,27 +283,28 @@ div[data-testid="stImage"] img {
 
 
 /* ============================
-   SIDEBAR GLASSMORPHISM CLARO
+   SIDEBAR - GLASSMORPHISM TRANSPARENTE
 ============================ */
 
 section[data-testid="stSidebar"] {
-    background: rgba(235, 240, 248, 0.82) !important;
+    background: rgba(220, 230, 245, 0.32) !important;
 
-    backdrop-filter: blur(50px) saturate(140%) !important;
-    -webkit-backdrop-filter: blur(22px) saturate(140%) !important;
+    backdrop-filter: blur(28px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
 
-    border-right: 1px solid rgba(255, 255, 255, 0.65);
+    border-right: 1px solid rgba(255, 255, 255, 0.35);
 
     box-shadow:
-        0 0 18px rgba(255, 255, 255, 0.18),
-        inset -1px 0 0 rgba(255, 255, 255, 0.45);
+        inset -1px 0 0 rgba(255, 255, 255, 0.20),
+        0 0 20px rgba(255, 255, 255, 0.08);
 }
 
+/* Fundo interno transparente */
 section[data-testid="stSidebar"] > div {
     background: transparent !important;
 }
 
-/* Textos do sidebar */
+/* Textos */
 section[data-testid="stSidebar"] h1,
 section[data-testid="stSidebar"] h2,
 section[data-testid="stSidebar"] p {
@@ -311,23 +312,25 @@ section[data-testid="stSidebar"] p {
     text-shadow: none !important;
 }
 
-/* Botões neutros */
+/* Botões */
 section[data-testid="stSidebar"] button {
-    border: 1px solid rgba(40, 50, 70, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.12);
     transition: all 0.3s ease;
 }
 
 section[data-testid="stSidebar"] button:hover {
-    box-shadow: 0 0 10px rgba(255, 255, 255, 0.45);
-    border-color: rgba(80, 90, 110, 0.35);
+    background: rgba(255, 255, 255, 0.28);
+    border-color: rgba(255, 255, 255, 0.65);
 }
 
-/* Ajuste para celular */
+/* Celular */
 @media (max-width: 640px) {
     section[data-testid="stSidebar"] {
-        background: rgba(235, 240, 248, 0.92) !important;
+        background: rgba(220, 230, 245, 0.42) !important;
     }
 }
+
 
 </style>
 """, unsafe_allow_html=True)
