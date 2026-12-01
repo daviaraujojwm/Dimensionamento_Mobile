@@ -283,52 +283,51 @@ div[data-testid="stImage"] img {
 
 
 /* ============================
-   SIDEBAR GLASSMORPHISM + GLOW
+   SIDEBAR GLASSMORPHISM CLARO
 ============================ */
 
 section[data-testid="stSidebar"] {
-    background: rgba(12, 18, 32, 0.58) !important;
+    background: rgba(235, 240, 248, 0.82) !important;
 
-    backdrop-filter: blur(22px) saturate(160%) !important;
-    -webkit-backdrop-filter: blur(22px) saturate(160%) !important;
+    backdrop-filter: blur(22px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(140%) !important;
 
-    border-right: 1px solid rgba(255, 255, 255, 0.22);
+    border-right: 1px solid rgba(255, 255, 255, 0.65);
 
     box-shadow:
-        0 0 15px rgba(255, 255, 255, 0.10),
-        0 0 25px rgba(220, 0, 35, 0.20),
-        inset -1px 0 0 rgba(255, 255, 255, 0.15);
+        0 0 18px rgba(255, 255, 255, 0.18),
+        inset -1px 0 0 rgba(255, 255, 255, 0.45);
 }
 
 section[data-testid="stSidebar"] > div {
     background: transparent !important;
 }
 
+/* Textos do sidebar */
 section[data-testid="stSidebar"] h1,
 section[data-testid="stSidebar"] h2,
 section[data-testid="stSidebar"] p {
-    color: #ffffff !important;
-    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
+    color: #172033 !important;
+    text-shadow: none !important;
 }
 
-/* Brilho suave nos elementos interativos */
+/* Botões neutros */
 section[data-testid="stSidebar"] button {
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(40, 50, 70, 0.15);
     transition: all 0.3s ease;
 }
 
 section[data-testid="stSidebar"] button:hover {
-    box-shadow: 0 0 12px rgba(255, 0, 45, 0.35);
-    border-color: rgba(255, 80, 100, 0.65);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.45);
+    border-color: rgba(80, 90, 110, 0.35);
 }
 
 /* Ajuste para celular */
 @media (max-width: 640px) {
     section[data-testid="stSidebar"] {
-        background: rgba(12, 18, 32, 0.78) !important;
+        background: rgba(235, 240, 248, 0.92) !important;
     }
 }
-
 
 </style>
 """, unsafe_allow_html=True)
