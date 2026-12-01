@@ -138,6 +138,55 @@ h1, h2, h3 {
     -webkit-text-fill-color: transparent;
 }
 
+
+/* ============================
+   CABEÇALHO MOBILE
+============================ */
+
+div[data-testid="stImage"] {
+    display: flex !important;
+    justify-content: center !important;
+    width: 100% !important;
+    margin: 0 auto 12px auto !important;
+}
+
+div[data-testid="stImage"] img {
+    width: auto !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    object-fit: contain !important;
+}
+
+.titulo-mobile {
+    color: white;
+    font-size: 28px;
+    font-weight: 800;
+    text-align: center;
+    line-height: 1.2;
+    margin-top: 8px;
+    margin-bottom: 5px;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+}
+
+.subtitulo-mobile {
+    color: white;
+    font-size: 13px;
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+@media (max-width: 640px) {
+    .titulo-mobile {
+        font-size: 23px;
+    }
+
+    div[data-testid="stImage"] {
+        padding: 5px 0;
+    }
+}
+
+
 /* ============================
    CABEÇALHO MOBILE
 ============================ */
@@ -231,6 +280,56 @@ h1, h2, h3 {
     .stButton button { transition: none; }
     .stButton button:hover { transform: none !important; }
 }
+
+
+/* ============================
+   SIDEBAR GLASSMORPHISM + GLOW
+============================ */
+
+section[data-testid="stSidebar"] {
+    background: rgba(12, 18, 32, 0.58) !important;
+
+    backdrop-filter: blur(22px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(160%) !important;
+
+    border-right: 1px solid rgba(255, 255, 255, 0.22);
+
+    box-shadow:
+        0 0 15px rgba(255, 255, 255, 0.10),
+        0 0 25px rgba(220, 0, 35, 0.20),
+        inset -1px 0 0 rgba(255, 255, 255, 0.15);
+}
+
+section[data-testid="stSidebar"] > div {
+    background: transparent !important;
+}
+
+section[data-testid="stSidebar"] h1,
+section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] p {
+    color: #ffffff !important;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
+}
+
+/* Brilho suave nos elementos interativos */
+section[data-testid="stSidebar"] button {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    transition: all 0.3s ease;
+}
+
+section[data-testid="stSidebar"] button:hover {
+    box-shadow: 0 0 12px rgba(255, 0, 45, 0.35);
+    border-color: rgba(255, 80, 100, 0.65);
+}
+
+/* Ajuste para celular */
+@media (max-width: 640px) {
+    section[data-testid="stSidebar"] {
+        background: rgba(12, 18, 32, 0.78) !important;
+    }
+}
+
+
 </style>
 """, unsafe_allow_html=True)
 
