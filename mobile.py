@@ -43,6 +43,7 @@ st.markdown("""
     pointer-events: none;
 }
 
+
 /* ============================
    CONTAINER PRINCIPAL (CARD)
 ============================ */
@@ -231,7 +232,7 @@ div[data-testid="stImage"] img {
 
     /* card quase em tela cheia, com margens pequenas */
     .block-container {
-        margin: 12px auto 10px auto !important;
+        margin: 30px auto 10px auto !important;
         max-width: 100% !important;
         padding: 14px 12px !important;
         border-radius: 14px;
