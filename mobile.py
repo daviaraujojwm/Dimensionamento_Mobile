@@ -54,7 +54,7 @@ st.markdown("""
     max-width: 95%;
     height: auto;
 
-    margin: 60px auto 20px auto;
+    margin: 130px auto 20px auto;
 
     padding: 20px 25px;
 
@@ -232,7 +232,7 @@ div[data-testid="stImage"] img {
 
     /* card quase em tela cheia, com margens pequenas */
     .block-container {
-        margin: 30px auto 10px auto !important;
+        margin: 45px auto 10px auto !important;
         max-width: 100% !important;
         padding: 14px 12px !important;
         border-radius: 14px;
