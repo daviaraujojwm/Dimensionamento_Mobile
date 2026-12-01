@@ -27,7 +27,7 @@ st.markdown("""
    FUNDO
 ============================ */
 .stApp {
-    background-image: url("https://raw.githubusercontent.com/daviaraujojwm/dimensionamento_mobile/main/Group 8 (12).png");
+    background-image: url("https://raw.githubusercontent.com/daviaraujojwm/dimensionamento_mobile/main/Group 8 (13).png");
     background-size: cover;
     background-position: center;
     background-attachment: scroll;
