@@ -287,7 +287,7 @@ div[data-testid="stImage"] img {
 ============================ */
 
 section[data-testid="stSidebar"] {
-    background: rgba(220, 230, 245, 0.10) !important;
+    background: rgba(220, 230, 245, 0.25) !important;
 
     backdrop-filter: blur(28px) saturate(180%) !important;
     -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
