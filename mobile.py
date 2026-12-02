@@ -70,7 +70,6 @@ css = """
     z-index: 0;
     pointer-events: none;
 }
-"""
 
 /* ============================
    CONTAINER PRINCIPAL (CARD)
@@ -121,6 +120,7 @@ h1, h2, h3 {
     margin-top: 25px;
     margin-bottom: 15px;
 }
+
 /* ============================
    INPUTS
 ============================ */
@@ -178,7 +178,6 @@ h1, h2, h3 {
     -webkit-text-fill-color: transparent;
 }
 
-
 /* ============================
    CABEÇALHO MOBILE
 ============================ */
@@ -225,7 +224,6 @@ div[data-testid="stImage"] img {
         padding: 5px 0;
     }
 }
-
 
 /* ============================
    CABEÇALHO MOBILE
@@ -320,7 +318,6 @@ div[data-testid="stImage"] img {
     .stButton button { transition: none; }
     .stButton button:hover { transform: none !important; }
 }
-
 
 /* ============================
    SIDEBAR - GLASSMORPHISM TRANSPARENTE
