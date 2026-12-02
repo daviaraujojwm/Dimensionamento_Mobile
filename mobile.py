@@ -28,7 +28,7 @@ COLUNAS_RESULTADO = [
 # IMAGEM DE FUNDO LOCAL
 # ============================
 
-caminho_fundo = Path(__file__).resolve().parent / "Group 8 (13).webp"
+caminho_fundo = Path(__file__).resolve().parent / "Group 8 (13).png"
 
 with open(caminho_fundo, "rb") as arquivo:
     imagem_fundo_base64 = base64.b64encode(
