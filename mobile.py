@@ -1,10 +1,13 @@
 import math
+import base64
+from pathlib import Path
 from io import BytesIO
 from itertools import permutations
 
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
+
 
 # 🔥 PRIMEIRA COISA
 # MOBILE: a barra lateral começa recolhida para não cobrir a tela do celular.
@@ -21,36 +24,44 @@ COLUNAS_RESULTADO = [
     "Aproveitamento (%)", "Aproveitamento Peso (%)", "Score",
 ]
 
-st.markdown("""
+# ============================
+# IMAGEM DE FUNDO LOCAL
+# ============================
+
+caminho_fundo = Path(__file__).resolve().parent / "Group 8 (13).png"
+
+with open(caminho_fundo, "rb") as arquivo:
+    imagem_fundo_base64 = base64.b64encode(
+        arquivo.read()
+    ).decode("utf-8")
+    
+st.markdown(f"""
 <style>
 
 /* ============================
-   FUNDO COM ARTE EM DESTAQUE
+   FUNDO COM IMAGEM LOCAL
 ============================ */
-.stApp {
-    background-image: url("https://raw.githubusercontent.com/daviaraujojwm/dimensionamento_mobile/main/Group 8 (13).png");
 
-    background-size: 100% auto;
+.stApp {{
+    background-image: url("data:image/png;base64,{imagem_fundo_base64}");
+
+    background-size: cover;
     background-position: center top;
     background-repeat: no-repeat;
     background-attachment: scroll;
-
     background-color: #F3F5F8;
-}
+}}
 
-.stApp::before {
+/* Overlay */
+.stApp::before {{
     content: "";
     position: fixed;
     inset: 0;
-
-    background: rgba(255, 255, 255, 0.04);
-
+    background: rgba(0, 0, 0, 0.22);
     z-index: 0;
     pointer-events: none;
-}
-
-
-
+}}
+""", unsafe_allow_html=True)
 
 /* ============================
    CONTAINER PRINCIPAL (CARD)
