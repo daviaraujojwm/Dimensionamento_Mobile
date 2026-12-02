@@ -30,12 +30,16 @@ COLUNAS_RESULTADO = [
 
 caminho_fundo = Path(__file__).resolve().parent / "Group 8 (13).png"
 
-with open(caminho_fundo, "rb") as arquivo:
+imagem_fundo_css = ""
+if caminho_fundo.exists():
     imagem_fundo_base64 = base64.b64encode(
-        arquivo.read()
+        caminho_fundo.read_bytes()
     ).decode("utf-8")
-    
-css = """
+    imagem_fundo_css = f'background-image: url("data:image/png;base64,{imagem_fundo_base64}");'
+else:
+    st.warning(f"Imagem de fundo não encontrada em: {caminho_fundo}")
+
+css = f"""
 <style>
 
 /* ============================
@@ -43,13 +47,18 @@ css = """
 ============================ */
 
 .stApp {{
-    background-image: url("data:image/png;base64,__IMAGEM_FUNDO__");
-
+    {imagem_fundo_css}
     background-size: cover;
     background-position: center top;
     background-repeat: no-repeat;
     background-attachment: scroll;
     background-color: #F3F5F8;
+}}
+
+/* Garante transparência nas camadas superiores para mostrar o fundo */
+[data-testid="stAppViewContainer"],
+[data-testid="stHeader"] {{
+    background: transparent !important;
 }}
 
 /* Overlay */
@@ -61,7 +70,6 @@ css = """
     z-index: 0;
     pointer-events: none;
 }}
-
 
 /* ============================
    CONTAINER PRINCIPAL (CARD)
@@ -365,9 +373,7 @@ section[data-testid="stSidebar"] button:hover {
 </style>
 """
 
-st.markdown(
-    css.replace("__IMAGEM_FUNDO__", imagem_fundo_base64),
-    unsafe_allow_html=True
+st.markdown(css, unsafe_allow_html=True)
 )
 
 # ============================
