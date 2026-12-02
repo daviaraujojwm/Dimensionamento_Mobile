@@ -23,25 +23,33 @@ COLUNAS_RESULTADO = [
 
 st.markdown("""
 <style>
+
 /* ============================
-   FUNDO
+   FUNDO COM ARTE EM DESTAQUE
 ============================ */
 .stApp {
     background-image: url("https://raw.githubusercontent.com/daviaraujojwm/dimensionamento_mobile/main/Group 8 (13).png");
-    background-size: cover;
-    background-position: center;
+
+    background-size: 100% auto;
+    background-position: center top;
+    background-repeat: no-repeat;
     background-attachment: scroll;
+
+    background-color: #F3F5F8;
 }
 
-/* ✅ overlay mais leve e estável */
 .stApp::before {
     content: "";
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.22); /* ligeiramente mais escuro p/ contraste */
+
+    background: rgba(255, 255, 255, 0.04);
+
     z-index: 0;
     pointer-events: none;
 }
+
+
 
 
 /* ============================
@@ -54,20 +62,25 @@ st.markdown("""
     max-width: 95%;
     height: auto;
 
-    margin: 130px auto 20px auto;
+    /* Espaço para destacar a arte */
+    margin: 260px auto 20px auto !important;
 
-    padding: 20px 25px;
+    padding: 25px;
 
-    background: rgba(255, 255, 255, 0.085);
-    backdrop-filter: blur(2px);
-    -webkit-backdrop-filter: blur(2px);
+    /* Vidro claro e transparente */
+    background: rgba(255, 255, 255, 0.76);
+
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
 
     border-radius: 18px;
-    border: 1px solid rgba(255,255,255,0.2);
-    box-shadow: 0 6px 30px rgba(0,0,0,0.22);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
 
     overflow: visible;
 }
+
 
 .main .block-container {
     padding-top: 10px !important;
@@ -78,9 +91,16 @@ st.markdown("""
    TEXTOS
 ============================ */
 label {
-    color: #f1f1f1 !important;
-    text-shadow: 0 1px 2px rgba(0,0,0,0.6);
-    font-weight: 500;
+    color: #263244 !important;
+    text-shadow: none !important;
+    font-weight: 600;
+}
+
+h1, h2, h3 {
+    color: #172033 !important;
+    text-shadow: none !important;
+    margin-top: 25px;
+    margin-bottom: 15px;
 }
 /* ============================
    INPUTS
@@ -232,7 +252,7 @@ div[data-testid="stImage"] img {
 
     /* card quase em tela cheia, com margens pequenas */
     .block-container {
-        margin: 45px auto 10px auto !important;
+        margin: 160px auto 10px auto !important;
         max-width: 100% !important;
         padding: 14px 12px !important;
         border-radius: 14px;
