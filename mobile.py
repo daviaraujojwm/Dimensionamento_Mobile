@@ -39,37 +39,38 @@ if caminho_fundo.exists():
 else:
     st.warning(f"Imagem de fundo não encontrada em: {caminho_fundo}")
 
-css = f"""
+css = """
 <style>
 
 /* ============================
    FUNDO COM IMAGEM LOCAL
 ============================ */
 
-.stApp {{
-    {imagem_fundo_css}
+.stApp {
+    __IMAGEM_FUNDO_CSS__
     background-size: cover;
     background-position: center top;
     background-repeat: no-repeat;
     background-attachment: scroll;
     background-color: #F3F5F8;
-}}
+}
 
 /* Garante transparência nas camadas superiores para mostrar o fundo */
 [data-testid="stAppViewContainer"],
-[data-testid="stHeader"] {{
+[data-testid="stHeader"] {
     background: transparent !important;
-}}
+}
 
 /* Overlay */
-.stApp::before {{
+.stApp::before {
     content: "";
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.22);
     z-index: 0;
     pointer-events: none;
-}}
+}
+"""
 
 /* ============================
    CONTAINER PRINCIPAL (CARD)
@@ -372,9 +373,11 @@ section[data-testid="stSidebar"] button:hover {
 
 </style>
 """
-
-st.markdown(css, unsafe_allow_html=True)
+st.markdown(
+    css.replace("__IMAGEM_FUNDO_CSS__", imagem_fundo_css),
+    unsafe_allow_html=True
 )
+
 
 # ============================
 # SESSION STATE INIT
