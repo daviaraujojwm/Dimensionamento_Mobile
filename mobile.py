@@ -28,7 +28,7 @@ COLUNAS_RESULTADO = [
 # IMAGEM DE FUNDO LOCAL
 # ============================
 
-caminho_fundo = Path(__file__).resolve().parent / "Group 8 (13).png"
+caminho_fundo = Path(__file__).resolve().parent / "Group 8 (13).webp"
 
 with open(caminho_fundo, "rb") as arquivo:
     imagem_fundo_base64 = base64.b64encode(
@@ -91,7 +91,6 @@ css = """
 
     overflow: visible;
 }
-
 
 .main .block-container {
     padding-top: 10px !important;
@@ -362,7 +361,6 @@ section[data-testid="stSidebar"] button:hover {
         background: rgba(220, 230, 245, 0.42) !important;
     }
 }
-
 
 </style>
 """
