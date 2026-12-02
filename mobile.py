@@ -35,7 +35,7 @@ with open(caminho_fundo, "rb") as arquivo:
         arquivo.read()
     ).decode("utf-8")
     
-st.markdown(f"""
+css = """
 <style>
 
 /* ============================
@@ -43,7 +43,7 @@ st.markdown(f"""
 ============================ */
 
 .stApp {{
-    background-image: url("data:image/png;base64,{imagem_fundo_base64}");
+    background-image: url("data:image/png;base64,__IMAGEM_FUNDO__");
 
     background-size: cover;
     background-position: center top;
@@ -61,7 +61,7 @@ st.markdown(f"""
     z-index: 0;
     pointer-events: none;
 }}
-""", unsafe_allow_html=True)
+
 
 /* ============================
    CONTAINER PRINCIPAL (CARD)
@@ -365,7 +365,12 @@ section[data-testid="stSidebar"] button:hover {
 
 
 </style>
-""", unsafe_allow_html=True)
+"""
+
+st.markdown(
+    css.replace("__IMAGEM_FUNDO__", imagem_fundo_base64),
+    unsafe_allow_html=True
+)
 
 # ============================
 # SESSION STATE INIT
