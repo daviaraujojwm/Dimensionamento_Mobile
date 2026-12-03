@@ -319,6 +319,63 @@ div[data-testid="stImage"] img {
     .stButton button:hover { transform: none !important; }
 }
 
+/* ============================
+   SIDEBAR - GLASSMORPHISM TRANSPARENTE
+============================ */
+
+section[data-testid="stSidebar"] {
+    background: rgba(220, 230, 245, 0.25) !important;
+
+    backdrop-filter: blur(28px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+
+    border-right: 1px solid rgba(255, 255, 255, 0.35);
+
+    box-shadow:
+        inset -1px 0 0 rgba(255, 255, 255, 0.20),
+        0 0 20px rgba(255, 255, 255, 0.08);
+}
+
+/* Fundo interno transparente */
+section[data-testid="stSidebar"] > div {
+    background: transparent !important;
+}
+
+/* Textos */
+section[data-testid="stSidebar"] h1,
+section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] p {
+    color: #172033 !important;
+    text-shadow: none !important;
+}
+
+/* Botões */
+section[data-testid="stSidebar"] button {
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.12);
+    transition: all 0.3s ease;
+}
+
+section[data-testid="stSidebar"] button:hover {
+    background: rgba(255, 255, 255, 0.28);
+    border-color: rgba(255, 255, 255, 0.65);
+}
+
+/* Celular */
+@media (max-width: 640px) {
+    section[data-testid="stSidebar"] {
+        background: rgba(220, 230, 245, 0.42) !important;
+    }
+}
+
+</style>
+"""
+st.markdown(
+    css.replace("__IMAGEM_FUNDO_CSS__", imagem_fundo_css),
+    unsafe_allow_html=True
+)
+
+
 # ============================
 # SESSION STATE INIT
 # ============================
@@ -336,6 +393,21 @@ for k, v in {
     "combo_3d": None,
 }.items():
     st.session_state.setdefault(k, v)
+
+# ============================
+# SIDEBAR
+# ============================
+TEXTO_INSTRUCOES = """
+Preencha as dimensões, peso e quantidade do material.
+Você pode adicionar várias cargas.
+Quando terminar, clique em **Calcular**.
+
+⚠️ Digite os valores em **metros**.
+Use vírgula ou ponto para decimais.
+"""
+
+st.sidebar.title("📘 Instruções de Uso")
+st.sidebar.write(TEXTO_INSTRUCOES)
 
 # ============================
 # BASE DE VEÍCULOS
@@ -456,6 +528,7 @@ def capacidade_veiculo(veic, empilhavel=True):
     return base * fator * eficiencia
 
 
+
 # ============================
 # CABEÇALHO RESPONSIVO
 # ============================
@@ -466,14 +539,14 @@ except Exception:
     st.warning("Logo JWM não encontrada.")
 
 st.markdown(
-"""
-<div class="titulo-mobile">
-    Dimensionamento de Veículos
-</div>
-<div class="subtitulo-mobile">
-    JWM Soluções Logísticas
-</div>
-""",
+    """
+    <div class="titulo-mobile">
+        Dimensionamento de Veículos
+    </div>
+    <div class="subtitulo-mobile">
+        JWM Soluções Logísticas
+    </div>
+    """,
     unsafe_allow_html=True
 )
 
@@ -1214,7 +1287,7 @@ def executar_calculo(cargas, df_veiculos, selecionados, empilhavel):
     - Calcular viabilidade
     - Ranqueamento
     - Combos
-    # - Simulação 3D
+    - Simulação 3D
     """
 
     if not cargas:
@@ -1388,7 +1461,7 @@ def executar_calculo(cargas, df_veiculos, selecionados, empilhavel):
 
         if combos_resultado:
             df_verificados = pd.DataFrame(combos_resultado)
-            df_verificados = (
+                        df_verificados = (
                 df_verificados.sort_values("Score", ascending=False, kind="stable")
                 .reset_index(drop=True)
             )
