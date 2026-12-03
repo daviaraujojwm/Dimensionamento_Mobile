@@ -346,6 +346,18 @@ for k, v in {
     st.session_state.setdefault(k, v)
 
 # ============================
+# INSTRUÇÕES DE USO
+# ============================
+TEXTO_INSTRUCOES = """
+Preencha as dimensões, peso e quantidade do material.
+Você pode adicionar várias cargas.
+Quando terminar, clique em **Calcular**.
+
+⚠️ Digite os valores em **metros**.
+Use vírgula ou ponto para decimais.
+"""
+
+# ============================
 # BASE DE VEÍCULOS
 # ============================
 lista_veiculos = [
