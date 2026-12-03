@@ -18,6 +18,7 @@ st.set_page_config(
 )
 
 MAX_CENARIOS_SIMULACAO = 5
+MAX_TENTATIVAS_SIMULACAO = 15  # MOBILE: evita simular todos os veículos reprovados
 ALTURA_3D = 480  # MOBILE: era 700; mais baixo cabe melhor na tela do celular
 COLUNAS_RESULTADO = [
     "Veículo", "Status", "Motivo", "Cenário",
@@ -30,14 +31,22 @@ COLUNAS_RESULTADO = [
 
 caminho_fundo = Path(__file__).resolve().parent / "Group 8 (13).png"
 
+
+@st.cache_data(show_spinner=False)
+def carregar_fundo_base64(caminho, modificado_em):
+    """Converte a imagem para base64 só na 1ª vez (depois vem do cache).
+    'modificado_em' serve só para o cache renovar se você trocar o arquivo."""
+    return base64.b64encode(Path(caminho).read_bytes()).decode("utf-8")
+
+
 imagem_fundo_css = ""
 if caminho_fundo.exists():
-    imagem_fundo_base64 = base64.b64encode(
-        caminho_fundo.read_bytes()
-    ).decode("utf-8")
+    imagem_fundo_base64 = carregar_fundo_base64(
+        str(caminho_fundo), caminho_fundo.stat().st_mtime
+    )
     imagem_fundo_css = f'background-image: url("data:image/png;base64,{imagem_fundo_base64}");'
 else:
-    st.warning(f"Imagem de fundo não encontrada em: {caminho_fundo}")
+    st.warning("Imagem de fundo não encontrada.")
 
 css = """
 <style>
@@ -142,13 +151,6 @@ h1, h2, h3 {
     margin-bottom: 18px;
 }
 
-h1, h2, h3 {
-    color: #ffffff;
-    text-shadow: 0 2px 6px rgba(0,0,0,0.5);
-    margin-top: 25px;
-    margin-bottom: 15px;
-}
-
 /* ============================
    BOTÕES
 ============================ */
@@ -230,23 +232,21 @@ div[data-testid="stImage"] img {
 ============================ */
 
 .titulo-mobile {
-    color: white;
+    color: #172033;
     font-size: 28px;
     font-weight: 800;
     text-align: center;
     line-height: 1.2;
     margin-top: 8px;
     margin-bottom: 5px;
-    text-shadow: 0 2px 6px rgba(0,0,0,0.6);
 }
 
 .subtitulo-mobile {
-    color: white;
+    color: #3a4659;
     font-size: 13px;
     text-align: center;
     margin-bottom: 22px;
 }
-
 @media (max-width: 640px) {
     .titulo-mobile {
         font-size: 23px;
@@ -397,9 +397,7 @@ for k, v in {
 # ============================
 # SIDEBAR
 # ============================
-st.sidebar.title("📘 Instruções de Uso")
-st.sidebar.write(
-    """
+TEXTO_INSTRUCOES = """
 Preencha as dimensões, peso e quantidade do material.
 Você pode adicionar várias cargas.
 Quando terminar, clique em **Calcular**.
@@ -407,7 +405,9 @@ Quando terminar, clique em **Calcular**.
 ⚠️ Digite os valores em **metros**.
 Use vírgula ou ponto para decimais.
 """
-)
+
+st.sidebar.title("📘 Instruções de Uso")
+st.sidebar.write(TEXTO_INSTRUCOES)
 
 # ============================
 # BASE DE VEÍCULOS
@@ -551,6 +551,9 @@ st.markdown(
 )
 
 
+with st.expander("📘 Como usar", expanded=False):
+    st.write(TEXTO_INSTRUCOES)
+
 # ============================
 # INPUTS CARGA
 # ============================
@@ -678,8 +681,20 @@ def validar_inputs(comp, larg, alt, peso, qtd=None):
 
 erros = validar_inputs(comp, larg, alt, peso, qtd)
 
-if erros and (comp_txt or larg_txt or alt_txt or peso_txt):
-    st.error(" | ".join(erros))
+# Só mostra o erro dos campos que a pessoa já começou a preencher
+campos_texto = {
+    "Comprimento": comp_txt, "Largura": larg_txt,
+    "Altura": alt_txt, "Peso": peso_txt,
+}
+erros_visiveis = [
+    e for e in erros
+    if not any(
+        e.startswith(nome) and not txt.strip()
+        for nome, txt in campos_texto.items()
+    )
+]
+if erros_visiveis:
+    st.error(" | ".join(erros_visiveis))
 
 # aviso de performance
 if qtd > 1000:
@@ -707,18 +722,37 @@ empilhavel = st.toggle(
 # ========================================
 # BOTÃO DE ADICIONAR CARGA
 # ========================================
-if st.button("➕ Adicionar carga", disabled=not pode_adicionar):
+def adicionar_carga():
+    """Roda ANTES da tela recarregar, por isso pode limpar os campos."""
+    c = parse_float(st.session_state["comp"])
+    lg = parse_float(st.session_state["larg"])
+    a = parse_float(st.session_state["alt"])
+    p = parse_float(st.session_state["peso"])
+    q = int(st.session_state["qtd"])
+
+    if validar_inputs(c, lg, a, p, q):
+        return  # há erro: não adiciona
+
     st.session_state.cargas.append({
-        "Comprimento (m)": comp,
-        "Largura (m)": larg,
-        "Altura (m)": alt,
-        "Peso unitário (kg)": peso,
-        "Quantidade": qtd,
-        "Volume total (m³)": comp * larg * alt * qtd,
-        "Peso total (kg)": peso * qtd
+        "Comprimento (m)": c,
+        "Largura (m)": lg,
+        "Altura (m)": a,
+        "Peso unitário (kg)": p,
+        "Quantidade": q,
+        "Volume total (m³)": c * lg * a * q,
+        "Peso total (kg)": p * q,
     })
 
-    st.rerun()
+    for chave in ("comp", "larg", "alt", "peso"):
+        st.session_state[chave] = ""
+    st.session_state["qtd"] = 1
+
+
+st.button(
+    "➕ Adicionar carga",
+    disabled=not pode_adicionar,
+    on_click=adicionar_carga,
+)
 
 # ============================
 # LISTA E EDIÇÃO DE CARGAS
@@ -735,10 +769,19 @@ if st.session_state.cargas:
         num_rows="dynamic",
         key="editor_cargas",
         hide_index=True,
+        column_order=[
+            "Comprimento (m)", "Largura (m)", "Altura (m)",
+            "Peso unitário (kg)", "Quantidade",
+        ],
         column_config={
             "Volume total (m³)": st.column_config.NumberColumn(disabled=True),
             "Peso total (kg)": st.column_config.NumberColumn(disabled=True),
         },
+    )
+    st.caption(
+        f"Total: {int(df_cargas_edit['Quantidade'].sum())} un. | "
+        f"{df_cargas_edit['Volume total (m³)'].sum():.2f} m³ | "
+        f"{df_cargas_edit['Peso total (kg)'].sum():,.2f} kg"
     )
 
     col1, col2 = st.columns(2)
@@ -763,29 +806,29 @@ if st.session_state.cargas:
                         raise ValueError("Há campos vazios na tabela.")
 
                     try:
-                        c = float(row["Comprimento (m)"])
-                        l = float(row["Largura (m)"])
-                        a = float(row["Altura (m)"])
-                        p = float(row["Peso unitário (kg)"])
+                        comp_n = float(row["Comprimento (m)"])
+                        larg_n = float(row["Largura (m)"])
+                        alt_n = float(row["Altura (m)"])
+                        peso_n = float(row["Peso unitário (kg)"])
                         qtd_num = float(row["Quantidade"])
                     except (TypeError, ValueError, OverflowError):
                         raise ValueError("Valores inválidos na tabela.")
 
-                    erros_linha = validar_inputs(c, l, a, p, qtd_num)
+                    erros_linha = validar_inputs(comp_n, larg_n, alt_n, peso_n, qtd_num)
                     if erros_linha:
                         raise ValueError(" | ".join(erros_linha))
 
                     qtd_row = int(qtd_num)
-                    vol_unit = c * l * a
+                    vol_unit = comp_n * larg_n * alt_n
 
                     novas_cargas.append({
-                        "Comprimento (m)": c,
-                        "Largura (m)": l,
-                        "Altura (m)": a,
-                        "Peso unitário (kg)": p,
+                        "Comprimento (m)": comp_n,
+                        "Largura (m)": larg_n,
+                        "Altura (m)": alt_n,
+                        "Peso unitário (kg)": peso_n,
                         "Quantidade": qtd_row,
                         "Volume total (m³)": vol_unit * qtd_row,
-                        "Peso total (kg)": p * qtd_row,
+                        "Peso total (kg)": peso_n * qtd_row,
                     })
 
                 st.session_state.cargas = novas_cargas
@@ -934,6 +977,7 @@ def calcular_centro_massa(posicoes, pesos):
     ) / peso_total
 
 
+@st.cache_data(show_spinner=False, max_entries=64)
 def simular_empilhamento_3d(cargas_unitarias, veiculo, empilhavel=True):
     """Retorna (posicoes, qtd_alocada, volume_usado, peso_alocado, centro_x)."""
     if not cargas_unitarias:
@@ -1310,11 +1354,15 @@ def executar_calculo(cargas, df_veiculos, selecionados, empilhavel):
     candidatos.sort(key=lambda item: item[0]["Score"], reverse=True)
     ranking = []
     simulacoes_aprovadas = 0
+    simulacoes_tentadas = 0
     total_unidades = sum(int(c["Quantidade"]) for c in cargas)
     unidades = reduzir_cargas_para_simulacao(cargas, total_unidades)
 
     for candidato, veic in candidatos:
-        if simulacoes_aprovadas >= MAX_CENARIOS_SIMULACAO:
+        if (
+            simulacoes_aprovadas >= MAX_CENARIOS_SIMULACAO
+            or simulacoes_tentadas >= MAX_TENTATIVAS_SIMULACAO
+        ):
             candidato = dict(candidato)
             candidato["Status"] = "Não verificado"
             candidato["Motivo"] = (
@@ -1324,6 +1372,7 @@ def executar_calculo(cargas, df_veiculos, selecionados, empilhavel):
             ranking.append(candidato)
             continue
 
+        simulacoes_tentadas += 1
         _, caixas_alocadas, _, _, _ = simular_empilhamento_3d(
             unidades, veic, empilhavel
         )
@@ -1346,7 +1395,7 @@ def executar_calculo(cargas, df_veiculos, selecionados, empilhavel):
     if ranking:
         df_rank = (
             pd.DataFrame(ranking)
-            .sort_values("Score", ascending=False)
+            .sort_values("Score", ascending=False, kind="stable")
             .reset_index(drop=True)
         )
         return df_rank.reindex(columns=COLUNAS_RESULTADO), {
@@ -1355,7 +1404,10 @@ def executar_calculo(cargas, df_veiculos, selecionados, empilhavel):
 
     df_combo = gerar_combinacoes(df_testar, valor_total, peso_total, empilhavel, cargas)
     if not df_combo.empty:
-        df_combo = df_combo.sort_values("Score", ascending=False).reset_index(drop=True)
+        df_combo = (
+            df_combo.sort_values("Score", ascending=False, kind="stable")
+            .reset_index(drop=True)
+        )
         combos_resultado = []
         combos_aprovados = 0
         combo_3d_meta = None
@@ -1409,7 +1461,10 @@ def executar_calculo(cargas, df_veiculos, selecionados, empilhavel):
 
         if combos_resultado:
             df_verificados = pd.DataFrame(combos_resultado)
-            df_verificados = df_verificados.sort_values("Score", ascending=False).reset_index(drop=True)
+                        df_verificados = (
+                df_verificados.sort_values("Score", ascending=False, kind="stable")
+                .reset_index(drop=True)
+            )
             return df_verificados.reindex(columns=COLUNAS_RESULTADO), {
                 "cenario": "COMBO",
                 "descartados": df_descartados,
@@ -1577,8 +1632,15 @@ def criar_mesh_caixas(posicoes, cores):
     )
 
 
+MAX_CAIXAS_DESENHO = 400  # MOBILE: muitas caixas deixam o gráfico pesado
+
+
 def criar_figura_veiculo_3d(posicoes, veic, titulo):
     fig = go.Figure()
+
+    if len(posicoes) > MAX_CAIXAS_DESENHO:
+        titulo = f"{titulo} (mostrando {MAX_CAIXAS_DESENHO} de {len(posicoes)})"
+        posicoes = posicoes[:MAX_CAIXAS_DESENHO]
 
     mesh = criar_mesh_caixas(posicoes, CORES_CAIXAS)
     if mesh is not None:
@@ -1608,6 +1670,31 @@ def criar_figura_veiculo_3d(posicoes, veic, titulo):
     )
     return fig
 
+def criar_figura_vista_superior(posicoes, veic):
+    """Vista de cima (2D): leve e fácil de ler no celular."""
+    comprimento = float(veic["comprimento"])
+    largura = float(veic["largura"])
+
+    fig = go.Figure()
+    fig.add_shape(
+        type="rect", x0=0, y0=0, x1=comprimento, y1=largura,
+        line=dict(color="gray", width=2),
+    )
+    for n, (x, y, _, comp_c, larg_c, _) in enumerate(posicoes[:MAX_CAIXAS_DESENHO]):
+        fig.add_shape(
+            type="rect", x0=x, y0=y, x1=x + comp_c, y1=y + larg_c,
+            line=dict(color="white", width=1),
+            fillcolor=CORES_CAIXAS[n % len(CORES_CAIXAS)], opacity=0.5,
+        )
+    fig.update_xaxes(range=[0, comprimento], title="Comprimento (m)")
+    fig.update_yaxes(
+        range=[0, largura], title="Largura (m)", scaleanchor="x", scaleratio=1
+    )
+    fig.update_layout(
+        title="Vista de cima", height=260,
+        margin=dict(l=0, r=0, t=40, b=0),
+    )
+    return fig
 
 PLOTLY_CONFIG = {"responsive": True, "displaylogo": False}
 
@@ -1678,10 +1765,18 @@ def render_simulacao_3d():
 
             mostrar_centro_carga(centro_combo, float(veic_combo["comprimento"]))
 
-            fig_combo = criar_figura_veiculo_3d(
-                pos_combo, veic_combo, f"Veículo {indice}: {nome_veiculo}"
+            fig = criar_figura_veiculo_3d(posicoes, veic, f"Ocupação: {ocupacao:.1f}%")
+            st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
+            st.plotly_chart(
+                criar_figura_vista_superior(posicoes, veic),
+                width="stretch", config=PLOTLY_CONFIG, key="vista_superior",
             )
-            st.plotly_chart(fig_combo, use_container_width=True, config=PLOTLY_CONFIG)
+            st.caption("Vista de cima: caixas empilhadas aparecem sobrepostas.")
+            st.plotly_chart(
+                criar_figura_vista_superior(pos_combo, veic_combo),
+                width="stretch", config=PLOTLY_CONFIG,
+                key=f"vista_superior_{indice}",
+            )
 
         return
 
