@@ -456,7 +456,6 @@ def capacidade_veiculo(veic, empilhavel=True):
     return base * fator * eficiencia
 
 
-
 # ============================
 # CABEÇALHO RESPONSIVO
 # ============================
@@ -468,12 +467,12 @@ except Exception:
 
 st.markdown(
     """
-    <div class="titulo-mobile">
-        Dimensionamento de Veículos
-    </div>
-    <div class="subtitulo-mobile">
-        JWM Soluções Logísticas
-    </div>
+        <div class="titulo-mobile">
+            Dimensionamento de Veículos
+        </div>
+        <div class="subtitulo-mobile">
+            JWM Soluções Logísticas
+        </div>
     """,
     unsafe_allow_html=True
 )
