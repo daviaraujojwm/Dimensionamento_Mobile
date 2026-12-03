@@ -1461,7 +1461,7 @@ def executar_calculo(cargas, df_veiculos, selecionados, empilhavel):
 
         if combos_resultado:
             df_verificados = pd.DataFrame(combos_resultado)
-                df_verificados = (
+            df_verificados = (
                 df_verificados.sort_values("Score", ascending=False, kind="stable")
                 .reset_index(drop=True)
             )
