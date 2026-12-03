@@ -1214,7 +1214,7 @@ def executar_calculo(cargas, df_veiculos, selecionados, empilhavel):
     - Calcular viabilidade
     - Ranqueamento
     - Combos
-    - Simulação 3D
+    # - Simulação 3D
     """
 
     if not cargas:
